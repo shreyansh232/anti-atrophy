@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "default_language": "python",
+  "updated_at": null,
+  "aspects": {
+    "implementation": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "debugging": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "concurrency": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "scaling": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "code_reading": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "decomposition": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "data_structures": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    },
+    "api_design": {
+      "elo": 1200,
+      "games": 0,
+      "last_practiced": null
+    }
+  },
+  "history": []
+}
