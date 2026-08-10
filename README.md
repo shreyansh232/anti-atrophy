@@ -5,7 +5,7 @@ Agent skills to keep coding sharp while using AI coding agents (Claude Code, Cod
 | Skill | Purpose |
 |-------|---------|
 | `repo-drills` | Codebase-grounded drills → write in `tmp/solution.py` → run tests → Elo → Big O + optimize |
-| `anti-atrophy-coach` | Work-session coach: path trace, own-a-slice, post-diff quiz |
+| `anti-atrophy-coach` | Work-session coach: path trace, own-a-slice, post-diff quiz, path journal |
 
 ## Install
 
@@ -39,5 +39,9 @@ In any supported agent chat:
 - `grade this` — run tests on the skill's `tmp/solution.py`, update Elo, then Big O + optimize
 - `show elo` — print ratings
 - `anti-atrophy-coach` — coach a real work task
+  - `trace` — map the code path before changes
+  - `slice` — you write one core piece yourself
+  - `quiz` — explain the agent’s diff
+  - `journal` — 5–10 line end-of-session path notes
 
 Coding file: `<installed-skill-root>/tmp/solution.py` (open whatever path your agent installed `repo-drills` into).
