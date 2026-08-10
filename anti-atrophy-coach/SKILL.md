@@ -12,7 +12,8 @@ argument-hint: "mode: trace | slice | quiz | journal (optional)"
 
 # Anti-Atrophy Coach
 
-Use during real work so AI stays fast without becoming a crutch. This skill does
+Use during real work so AI stays fast without becoming a crutch. Works in any
+Agent Skills–compatible tool (Claude Code, Codex, Cursor, etc.). This skill does
 **not** replace `repo-drills` (practice problems + Elo). It coaches shipping.
 
 ## Modes

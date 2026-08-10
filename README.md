@@ -1,30 +1,43 @@
 # anti-atrophy
 
-Personal Cursor skills to keep coding sharp while using AI agents.
+Agent skills to keep coding sharp while using AI coding agents (Claude Code, Codex, Cursor, and anything else that speaks the [Agent Skills](https://skills.sh/) format).
 
 | Skill | Purpose |
 |-------|---------|
-| `repo-drills` | Codebase-grounded Python drills → write in `tmp/solution.py` → tests → Elo → Big O + optimize |
+| `repo-drills` | Codebase-grounded drills → write in `tmp/solution.py` → run tests → Elo → Big O + optimize |
 | `anti-atrophy-coach` | Work-session coach: path trace, own-a-slice, post-diff quiz |
 
-## Install (Cursor)
-
-Skills load from `~/.agents/skills/`. From this repo:
+## Install
 
 ```bash
-git clone https://github.com/shreyansh232/anti-atrophy.git ~/anti-atrophy
-mkdir -p ~/.agents/skills
-ln -sfn ~/anti-atrophy/repo-drills ~/.agents/skills/repo-drills
-ln -sfn ~/anti-atrophy/anti-atrophy-coach ~/.agents/skills/anti-atrophy-coach
+npx skills add shreyansh232/anti-atrophy -g --all
+```
+
+That installs both skills globally for every detected agent (Claude Code, Codex, Cursor, etc.).
+
+Useful variants:
+
+```bash
+# List skills in this repo
+npx skills add shreyansh232/anti-atrophy -l
+
+# One skill only
+npx skills add shreyansh232/anti-atrophy -g -s repo-drills -y
+
+# Specific agents
+npx skills add shreyansh232/anti-atrophy -g -a claude-code -a codex -a cursor -y --skill '*'
+
+# Update later
+npx skills update -g
 ```
 
 ## Usage
 
-In Cursor chat:
+In any supported agent chat:
 
-- `repo-drills` — start a coding drill (default Python)
-- `grade this` — run tests on `repo-drills/tmp/solution.py`, update Elo, then Big O + optimize
+- `repo-drills` — start a coding drill (default language: Python)
+- `grade this` — run tests on the skill's `tmp/solution.py`, update Elo, then Big O + optimize
 - `show elo` — print ratings
 - `anti-atrophy-coach` — coach a real work task
 
-Coding file: `~/anti-atrophy/repo-drills/tmp/solution.py` (same path via the symlink).
+Coding file: `<installed-skill-root>/tmp/solution.py` (open whatever path your agent installed `repo-drills` into).

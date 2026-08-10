@@ -35,7 +35,9 @@ read-only or outline-only drills unless the user asks otherwise.
 
 ## State files
 
-Skill root: `~/.agents/skills/repo-drills/`
+**Skill root** = the directory that contains this `SKILL.md` (resolve the real
+path if it is a symlink). Works the same whether installed for Claude Code,
+Codex, Cursor, or any other Agent Skills–compatible tool.
 
 | Path | Purpose |
 |------|---------|
@@ -49,24 +51,25 @@ Skill root: `~/.agents/skills/repo-drills/`
 
 On every new drill:
 
-1. Reset `tmp/solution.py` to a stub with the function/class signatures only.
-2. Write hidden/visible tests in `tmp/test_solution.py` that `import` from
+1. Resolve `SKILL_ROOT` = directory of this `SKILL.md`.
+2. Reset `$SKILL_ROOT/tmp/solution.py` to a stub with signatures only.
+3. Write tests in `$SKILL_ROOT/tmp/test_solution.py` that `import` from
    `solution` (same directory).
-3. Tell the user the absolute path to edit:
-   `~/.agents/skills/repo-drills/tmp/solution.py`
-4. Write `tmp/drill.json` with aspect, difficulty, problem_id, repo, language.
-5. Stop and wait. Do not implement the solution.
+4. Tell the user the **absolute** path to edit (`$SKILL_ROOT/tmp/solution.py`).
+5. Write `$SKILL_ROOT/tmp/drill.json` with aspect, difficulty, problem_id,
+   repo, language.
+6. Stop and wait. Do not implement the solution.
 
 When the user says they're done / `grade this` / `run tests`:
 
 ```bash
-cd ~/.agents/skills/repo-drills/tmp && python3 -m pytest test_solution.py -q
+cd "$SKILL_ROOT/tmp" && python3 -m pytest test_solution.py -q
 ```
 
 If pytest is missing, fall back to:
 
 ```bash
-cd ~/.agents/skills/repo-drills/tmp && python3 -m unittest test_solution.py -v
+cd "$SKILL_ROOT/tmp" && python3 -m unittest test_solution.py -v
 ```
 
 Map results:
@@ -135,7 +138,7 @@ Start all aspects at **1200**. Difficulty opponent ratings:
 Before generating:
 
 ```bash
-python3 ~/.agents/skills/repo-drills/scripts/update_elo.py stats
+python3 "$SKILL_ROOT/scripts/update_elo.py" stats
 ```
 
 ## Drill session workflow
@@ -163,7 +166,7 @@ Repo drill:
 - Inspired by: `path/a.py`, `path/b.py`
 - Timebox: ~25m
 - Problem id: <repo-slug>-<aspect>-<YYYYMMDD>-<n>
-- Code here: `~/.agents/skills/repo-drills/tmp/solution.py`
+- Code here: `<absolute SKILL_ROOT>/tmp/solution.py`
 
 ### Prompt
 <spec grounded in the repo idea>
@@ -211,7 +214,7 @@ idea faithful to the repo.
 ## Grading + Elo
 
 ```bash
-python3 ~/.agents/skills/repo-drills/scripts/update_elo.py update \
+python3 "$SKILL_ROOT/scripts/update_elo.py" update \
   --aspect <aspect> \
   --difficulty <difficulty> \
   --result <pass|partial|fail> \
